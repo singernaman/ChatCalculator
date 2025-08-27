@@ -1,0 +1,84 @@
+﻿@model List<ActivityEntry>
+@{
+    ViewData["Title"] = "Chat Calculator";
+    var username = User.Identity?.Name;
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Chat Calculator</h2>
+        <div>
+            Welcome, <strong>@username</strong>!
+            <a class="btn btn-link" asp-controller="Account" asp-action="ChangePassword">Change Password</a>
+            <a class="btn btn-link text-danger" asp-controller="Account" asp-action="Logout">Logout</a>
+        </div>
+    </div>
+
+    <div id="chat-window" class="border rounded p-3 bg-light mb-3" style="height: 400px; overflow-y: scroll;">
+        @if (!Model.Any())
+        {
+            <p class="text-muted text-center mt-5">No previous calculations found.</p>
+        }
+        else
+        {
+            foreach (var entry in Model.OrderBy(e => e.Timestamp))
+            {
+                <div class="mb-3">
+                    <div><strong>You:</strong> @entry.Expression</div>
+                    <div><strong>System:</strong> @entry.Result (@entry.ResultWords)</div>
+                    <div class="text-muted" style="font-size: small;">@entry.Timestamp.ToLocalTime().ToString("g")</div>
+                </div>
+            }
+        }
+    </div>
+
+    <form id="chatForm" class="input-group" autocomplete="off">
+        <input id="expressionInput" type="text" class="form-control" placeholder="Enter arithmetic expression " required aria-label="Expression" />
+        <button type="submit" class="btn btn-primary">Send</button>
+    </form>
+</div>
+
+<script>
+    const chatWindow = document.getElementById('chat-window');
+    const chatForm = document.getElementById('chatForm');
+    const expressionInput = document.getElementById('expressionInput');
+
+    chatForm.onsubmit = async function (e) {
+        e.preventDefault();
+        const expression = expressionInput.value.trim();
+        if (!expression) return;
+
+        const response = await fetch('@Url.Action("SendExpression", "Chat")', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ expression })
+        });
+
+        if (response.ok) {
+            const data = await response.json();
+
+            const userDiv = document.createElement('div');
+            userDiv.innerHTML = `<strong>You:</strong> ${expression}`;
+            const sysDiv = document.createElement('div');
+            sysDiv.innerHTML = `<strong>System:</strong> ${data.result} (${data.resultWords})`;
+            const timeDiv = document.createElement('div');
+            timeDiv.style.fontSize = 'small';
+            timeDiv.style.color = 'gray';
+            timeDiv.textContent = new Date().toLocaleString();
+
+            const container = document.createElement('div');
+            container.classList.add('mb-3');
+            container.appendChild(userDiv);
+            container.appendChild(sysDiv);
+            container.appendChild(timeDiv);
+
+            chatWindow.appendChild(container);
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+
+            expressionInput.value = '';
+            expressionInput.focus();
+        } else {
+            alert('Failed to process expression.');
+        }
+    };
+</script>

@@ -1,0 +1,44 @@
+[
+  {
+    "UserName": "",
+    "Expression": "2\u002B4",
+    "Result": 6,
+    "ResultWords": "Six",
+    "Timestamp": "2025-08-25T19:59:30.2479524Z"
+  },
+  {
+    "UserName": "",
+    "Expression": "20\u002B40-30",
+    "Result": 30,
+    "ResultWords": "Thirty",
+    "Timestamp": "2025-08-25T21:13:48.772955Z"
+  },
+  {
+    "UserName": "",
+    "Expression": "50\u002B70",
+    "Result": 120,
+    "ResultWords": "One Hundred Twenty",
+    "Timestamp": "2025-08-26T12:49:30.7531865Z"
+  },
+  {
+    "UserName": "",
+    "Expression": "80*11",
+    "Result": 880,
+    "ResultWords": "Eight Hundred Eighty",
+    "Timestamp": "2025-08-26T12:49:47.8132536Z"
+  },
+  {
+    "UserName": "",
+    "Expression": "30\u002B50-20",
+    "Result": 60,
+    "ResultWords": "Sixty",
+    "Timestamp": "2025-08-26T12:51:10.9287395Z"
+  },
+  {
+    "UserName": "",
+    "Expression": "20*15",
+    "Result": 300,
+    "ResultWords": "Three Hundred",
+    "Timestamp": "2025-08-26T12:51:33.494072Z"
+  }
+]

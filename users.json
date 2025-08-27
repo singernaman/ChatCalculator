@@ -1,0 +1,12 @@
+[
+  {
+    "UserName": "namanp",
+    "PasswordHash": "9QhzyNs1ORNZpsKOyt67fsoNdKb\u002BQ/z8sxLs5quLn0s=",
+    "Salt": "E1CfhnCfurYwyvX3A9RQQw=="
+  },
+  {
+    "UserName": "newuser",
+    "PasswordHash": "s0ubdfFGfJPd/JBdNRCIPdZFE\u002BxluYixoKLX8ezhL5o=",
+    "Salt": "DKi\u002BevQJeib8SkbuBIhilA=="
+  }
+]
